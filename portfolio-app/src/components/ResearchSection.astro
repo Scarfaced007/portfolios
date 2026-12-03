@@ -1,0 +1,31 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import ResearchCard from "./ResearchCard.astro";
+import { research } from "../content/portfolio";
+import { sections } from "../content/site";
+
+const items = [...research].sort((a, b) => a.order - b.order);
+---
+
+<section id="research" class="bg-black py-24 text-[color:var(--color-onblack)] sm:py-28">
+  <div class="mx-auto max-w-[1024px] px-5">
+    <div data-reveal>
+      <SectionHeader
+        kicker={sections.research.kicker}
+        title={sections.research.title}
+        sub={sections.research.sub}
+        tone="dark"
+      />
+    </div>
+
+    <div class="mt-14 grid gap-6">
+      {
+        items.map((item) => (
+          <div data-reveal class="min-w-0">
+            <ResearchCard item={item} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

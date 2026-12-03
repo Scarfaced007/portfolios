@@ -1,0 +1,62 @@
+---
+/**
+ * /uses — a plain list. No cards, no icons, no scroll effects: the entire
+ * point of this page is that it is skimmable in ten seconds.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { usesGroups, usesIntro } from "../content/uses";
+import { site } from "../content/site";
+---
+
+<BaseLayout
+  title={`Uses — ${site.name}`}
+  description="The hardware, cluster and toolchain behind Shashank Kumar Gautam's work."
+>
+  <SiteHeader />
+
+  <main id="main">
+    <header class="bg-black pb-14 pt-[110px] text-[color:var(--color-onblack)]">
+      <div class="mx-auto max-w-[1024px] px-5">
+        <p class="font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--color-blue-bright)]">
+          Uses
+        </p>
+        <h1 class="mt-4 max-w-[22ch] text-[clamp(34px,5vw,56px)]">What I work with.</h1>
+        <p class="mt-5 max-w-[54ch] text-[17px] leading-relaxed text-[color:var(--color-onblack-soft)]">
+          {usesIntro}
+        </p>
+      </div>
+    </header>
+
+    <div class="bg-[color:var(--color-paper)] text-[color:var(--color-ink)]">
+      <div class="mx-auto max-w-[1024px] px-5 py-16">
+        <div class="space-y-14">
+          {
+            usesGroups.map((group) => (
+              <section>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-black/10 pb-3">
+                  <h2 class="text-[clamp(20px,2.4vw,26px)]">{group.title}</h2>
+                  <p class="max-w-[42ch] text-[13px] text-[color:var(--color-ink-faint)]">{group.note}</p>
+                </div>
+                <dl class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+                  {group.items.map((item) => (
+                    <div class="grid grid-cols-[104px_minmax(0,1fr)] gap-3 sm:gap-4">
+                      <dt class="font-[family-name:var(--font-mono)] text-[10.5px] font-bold uppercase tracking-[0.1em] text-[color:var(--color-ink-faint)]">
+                        {item.label}
+                      </dt>
+                      <dd class="text-[15px] leading-relaxed text-[color:var(--color-ink-soft)]">{item.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))
+          }
+        </div>
+
+        <p class="mt-16 border-t border-black/10 pt-6 text-[13px] text-[color:var(--color-ink-faint)]">
+          Nothing on this page is sponsored or affiliated. Last reviewed November 2026.
+        </p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import ExperienceCard from "./ExperienceCard.astro";
+import { experience } from "../content/portfolio";
+import { sections } from "../content/site";
+
+const jobs = [...experience].sort((a, b) => a.order - b.order);
+---
+
+<section id="work" class="bg-[color:var(--color-paper)] py-24 text-[color:var(--color-ink)] sm:py-28">
+  <div class="mx-auto max-w-[1024px] px-5">
+    <div data-reveal>
+      <SectionHeader kicker={sections.work.kicker} title={sections.work.title} sub={sections.work.sub} />
+    </div>
+
+    <div class="mt-14 grid gap-6">
+      {
+        jobs.map((job) => (
+          <div data-reveal class="min-w-0">
+            <ExperienceCard job={job} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

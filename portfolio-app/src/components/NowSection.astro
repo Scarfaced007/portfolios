@@ -1,0 +1,52 @@
+---
+/**
+ * "Now" — a dated, honest status line.
+ *
+ * Borrowed from Paco Coursey and Lee Robinson: the most convincing signal of
+ * continuous learning is a small, specific, *dated* claim about what someone
+ * is doing this month, kept short enough that it cannot go stale quietly.
+ *
+ * Edit `src/content/now.ts`; the date renders from the data, so a stale entry
+ * is visible rather than hidden.
+ */
+import { now } from "../content/now";
+---
+
+<section id="now" class="border-y border-white/10 bg-[#0b0b0d] py-14 text-[color:var(--color-onblack)]">
+  <div class="mx-auto max-w-[1024px] px-5">
+    <div class="grid gap-8 md:grid-cols-[200px_minmax(0,1fr)] md:gap-12">
+      <div>
+        <p
+          class="flex items-center gap-2 font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--color-blue-bright)]"
+        >
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span
+              class="absolute inline-flex h-full w-full rounded-full bg-[#30d158] opacity-60 motion-safe:animate-ping"
+            ></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#30d158]"></span>
+          </span>
+          Now
+        </p>
+        <p class="mt-2 text-[12px] text-[color:var(--color-onblack-faint)]">
+          Updated <time datetime={now.updated}>{now.updatedLabel}</time>
+        </p>
+      </div>
+
+      <div>
+        <p class="max-w-[52em] text-[clamp(17px,2vw,21px)] leading-snug text-white">
+          {now.headline}
+        </p>
+        <ul class="mt-5 grid gap-2.5 sm:grid-cols-2">
+          {
+            now.items.map((item) => (
+              <li class="flex gap-2.5 text-[14px] leading-relaxed text-[color:var(--color-onblack-soft)]">
+                <span class="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[color:var(--color-blue-bright)]" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

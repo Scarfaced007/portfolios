@@ -1,0 +1,73 @@
+---
+/**
+ * /notes — the index.
+ *
+ * A list, not a blog. Three entries that exist beats ten that don't, so the
+ * page is built to look right at any count rather than assuming pagination.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { notes } from "../../content/notes";
+import { site } from "../../content/site";
+
+const sorted = [...notes].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout
+  title={`Notes — ${site.name}`}
+  description="Short pieces on evaluation, systems and testing, from Shashank Kumar Gautam's work."
+>
+  <SiteHeader />
+
+  <main id="main">
+    <header class="bg-black pb-14 pt-[110px] text-[color:var(--color-onblack)]">
+      <div class="mx-auto max-w-[1024px] px-5">
+        <p class="font-[family-name:var(--font-mono)] text-[11px] font-bold uppercase tracking-[0.18em] text-[color:var(--color-blue-bright)]">
+          Notes
+        </p>
+        <h1 class="mt-4 max-w-[22ch] text-[clamp(34px,5vw,56px)]">What I got wrong, written down.</h1>
+        <p class="mt-5 max-w-[54ch] text-[17px] leading-relaxed text-[color:var(--color-onblack-soft)]">
+          Short pieces about decisions in my work — the metric I picked, the transport I changed,
+          the tests that were worth writing. Written to be useful to someone hitting the same problem.
+        </p>
+      </div>
+    </header>
+
+    <div class="bg-[color:var(--color-paper)] text-[color:var(--color-ink)]">
+      <div class="mx-auto max-w-[1024px] px-5 py-16">
+        <ol class="space-y-2">
+          {
+            sorted.map((note) => (
+              <li>
+                <a
+                  href={`/notes/${note.slug}`}
+                  class="group grid gap-2 rounded-2xl border border-transparent px-4 py-5 transition-colors hover:border-black/10 hover:bg-white sm:grid-cols-[130px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6"
+                >
+                  <span class="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.1em] text-[color:var(--color-ink-faint)]">
+                    {note.dateLabel}
+                  </span>
+                  <span>
+                    <span class="block text-[clamp(19px,2.2vw,24px)] font-semibold leading-snug transition-colors group-hover:text-[color:var(--color-blue-ink)]">
+                      {note.title}
+                    </span>
+                    <span class="mt-1.5 block max-w-[58ch] text-[14.5px] leading-relaxed text-[color:var(--color-ink-soft)]">
+                      {note.summary}
+                    </span>
+                  </span>
+                  <span class="whitespace-nowrap font-[family-name:var(--font-mono)] text-[11px] text-[color:var(--color-ink-faint)]">
+                    {note.readingTime}
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="mt-12 border-t border-black/10 pt-6 text-[14px] text-[color:var(--color-ink-soft)]">
+          More on the way. If you want the reasoning behind a specific decision in the meantime,
+          <a href={`mailto:${site.email}`} class="text-[color:var(--color-blue-ink)] underline-offset-4 hover:underline">ask me</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

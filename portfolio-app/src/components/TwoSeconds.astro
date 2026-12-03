@@ -1,0 +1,210 @@
+---
+/**
+ * The two-seconds timeline.
+ *
+ * This is the one thing a visitor should remember: the site's thesis is that
+ * an operator has two seconds, so the page spends two seconds showing what
+ * they see. Progress is driven by scroll position, which means it works with
+ * a trackpad, a wheel, a keyboard or a screen reader — no autoplay, no video,
+ * no way to be trapped in it.
+ *
+ * With JS off it degrades to a static comparison: both states side by side.
+ */
+---
+
+<section
+  id="seconds"
+  class="relative border-y border-white/10 bg-black text-[color:var(--color-onblack)] motion-safe:min-h-[200vh] [html:not(.js)_&]:min-h-0"
+  data-seconds
+>
+  <div
+    class="mx-auto flex min-h-[100svh] max-w-[1024px] flex-col justify-center px-5 py-10 motion-safe:sticky motion-safe:top-0 md:py-24"
+  >
+    <div class="text-center" data-reveal>
+      <p class="kicker text-[color:var(--color-blue-bright)]">The constraint</p>
+      <h2 class="mt-3 text-[clamp(30px,4.6vw,54px)]">Two seconds, start to stop.</h2>
+      <p
+        class="mx-auto mt-4 hidden max-w-[46em] text-[17px] leading-relaxed text-[color:var(--color-onblack-soft)] sm:block"
+      >
+        Scroll. This is the sequence an operator actually experiences after an autonomy fault —
+        at the pace they experience it, on the interface I built at Toyota Industries.
+      </p>
+    </div>
+
+    <!-- clock + stage -->
+    <div class="mt-6 grid items-center gap-5 md:mt-14 md:grid-cols-[minmax(0,1fr)_260px] md:gap-8">
+      <div class="relative mx-auto w-full max-w-[520px]">
+        <div
+          class="relative h-[210px] overflow-hidden rounded-2xl border border-white/15 bg-[#050507] sm:h-[260px]"
+        >
+          <!-- t=0 : normal operation -->
+          <div class="stage-layer absolute inset-0" data-stage-layer="calm">
+            <div class="relative h-[94px] overflow-hidden border-b border-white/10">
+              <span class="lane absolute inset-y-0 left-[30%] w-[3px]"></span>
+              <span class="lane absolute inset-y-0 left-[64%] w-[3px]"></span>
+              <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-3xl">🚜</span>
+            </div>
+            <div class="px-5 py-4">
+              <p class="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.14em] text-[color:var(--color-onblack-faint)]">
+                Status
+              </p>
+              <p class="mt-1 flex items-center gap-2 text-[15px] font-semibold text-[#30d158]">
+                <span class="h-2 w-2 rounded-full bg-[#30d158]"></span> NOMINAL · 42 km/h
+              </p>
+              <p class="mt-3 text-[13px] text-[color:var(--color-onblack-soft)]">
+                Everything is where the map says it is.
+              </p>
+            </div>
+          </div>
+
+          <!-- t=0.4 : the fault -->
+          <div
+            class="stage-layer absolute inset-0 opacity-0"
+            data-stage-layer="fault"
+          >
+            <div class="relative h-[94px] overflow-hidden border-b border-white/10">
+              <span class="lane absolute inset-y-0 left-[30%] w-[3px]"></span>
+              <span class="lane absolute inset-y-0 left-[64%] w-[3px]"></span>
+              <span class="absolute inset-0 bg-[#ff3b30]/10"></span>
+              <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-3xl">🚜</span>
+            </div>
+            <div class="px-5 py-4">
+              <p class="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.14em] text-[#ff8f88]">
+                Autonomy fault
+              </p>
+              <p class="mt-1 text-[15px] font-bold text-white">ANOMALY DETECTED</p>
+              <p class="mt-3 text-[13px] text-[color:var(--color-onblack-soft)]">
+                The control system knows what broke. The operator does not.
+              </p>
+            </div>
+          </div>
+
+          <!-- t=0.9 : the alert I designed -->
+          <div
+            class="stage-layer absolute inset-0 opacity-0"
+            data-stage-layer="alert"
+          >
+            <div class="relative h-[94px] overflow-hidden border-b border-white/10">
+              <span class="lane absolute inset-y-0 left-[30%] w-[3px]"></span>
+              <span class="lane absolute inset-y-0 left-[64%] w-[3px]"></span>
+              <span class="absolute inset-0 bg-[#ff3b30]/18"></span>
+              <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-3xl">🚜</span>
+            </div>
+            <div class="px-4 py-3">
+              <div class="rounded-lg border border-[#ff453a]/70 bg-[#ff3b30]/18 px-3 py-2.5">
+                <p class="text-[13px] font-bold leading-tight text-white">
+                  ⚠ AUTONOMY ANOMALY DETECTED
+                </p>
+                <p class="mt-1 text-[11.5px] text-[#ffb3ad]">Safe-stop engaged · gateway nominal</p>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between gap-2 text-[10.5px] text-[color:var(--color-onblack-soft)]">
+                <span>SPEED<br /><b class="text-[13px] text-white">36 km/h</b></span>
+                <span>STOP IN<br /><b class="text-[13px] text-white">1.1 s</b></span>
+                <span>ACK<br /><b class="text-[13px] text-[#30d158]">READY</b></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- t=2.0 : safe -->
+          <div
+            class="stage-layer absolute inset-0 opacity-0"
+            data-stage-layer="safe"
+          >
+            <div class="relative h-[94px] overflow-hidden border-b border-white/10">
+              <span class="lane absolute inset-y-0 left-[30%] w-[3px]"></span>
+              <span class="lane absolute inset-y-0 left-[64%] w-[3px]"></span>
+              <span class="absolute bottom-2 left-1/2 -translate-x-1/2 text-3xl">🚜</span>
+            </div>
+            <div class="px-5 py-4">
+              <p class="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.14em] text-[color:var(--color-onblack-faint)]">
+                Resolved
+              </p>
+              <p class="mt-1 flex items-center gap-2 text-[15px] font-semibold text-[#30d158]">
+                <span class="h-2 w-2 rounded-full bg-[#30d158]"></span> SAFE STOP · 0 km/h
+              </p>
+              <p class="mt-3 text-[13px] text-[color:var(--color-onblack-soft)]">
+                One glance, one decision. Operator acknowledged.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- scrub track -->
+        <div class="mt-4 h-0.5 w-full overflow-hidden rounded-full bg-white/12" aria-hidden="true">
+          <div class="h-full origin-left bg-gradient-to-r from-[color:var(--color-blue-bright)] to-[#a259ff]" data-seconds-bar style="transform:scaleX(0)"></div>
+        </div>
+      </div>
+
+      <!-- clock -->
+      <div class="text-center md:text-left">
+        <p
+          class="font-[family-name:var(--font-display)] text-[clamp(40px,8vw,84px)] font-bold leading-none tabular-nums"
+          data-seconds-clock
+          aria-live="off"
+        >
+          0.00<span class="text-[color:var(--color-onblack-faint)]">s</span>
+        </p>
+        <p class="mt-3 min-h-[3em] text-[13px] leading-relaxed text-[color:var(--color-onblack-soft)]" data-seconds-caption>
+          Nominal. The vehicle is doing what the map expects.
+        </p>
+        <ol
+          class="mt-4 grid grid-cols-2 gap-x-4 gap-y-1.5 text-left text-[11.5px] text-[color:var(--color-onblack-faint)] md:mt-6 md:block md:space-y-2 md:text-[12.5px]"
+          aria-label="Sequence"
+        >
+          <li class="step flex items-center gap-2" data-step="0">
+            <span class="dot h-1.5 w-1.5 rounded-full"></span> 0.00s — operation
+          </li>
+          <li class="step flex items-center gap-2" data-step="1">
+            <span class="dot h-1.5 w-1.5 rounded-full"></span> 0.40s — fault
+          </li>
+          <li class="step flex items-center gap-2" data-step="2">
+            <span class="dot h-1.5 w-1.5 rounded-full"></span> 0.90s — alert
+          </li>
+          <li class="step flex items-center gap-2" data-step="3">
+            <span class="dot h-1.5 w-1.5 rounded-full"></span> 1.70s — stopped, inside budget
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="mx-auto mt-10 max-w-[52em] text-center text-[13px] text-[color:var(--color-onblack-faint)]">
+      A reconstruction of the sequence, not plant footage. The timing and telemetry are representative.
+    </p>
+    </div>
+
+  <style>
+    /* Hard cut, no crossfade: overlapping two dense panels for 200ms reads as
+       a rendering glitch, and a safety alert does not fade in anyway. */
+    .stage-layer {
+      will-change: opacity;
+    }
+    .lane {
+      background: repeating-linear-gradient(180deg, #ffd60a 0 12px, transparent 12px 24px);
+    }
+    .dot {
+      background: rgb(255 255 255 / 0.3);
+      transition: background 0.2s;
+    }
+    .step[data-on="true"] {
+      color: var(--color-onblack);
+    }
+    .step[data-on="true"] .dot {
+      background: var(--color-blue-bright);
+      box-shadow: 0 0 10px var(--color-blue-bright);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-layer {
+        transition: none !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .stage-layer {
+        position: absolute;
+      }
+    }
+  </style>
+</section>
+
+<script>
+  import "../scripts/seconds";
+</script>

@@ -1,0 +1,113 @@
+---
+import { site } from "../content/site";
+
+/** Root-relative path for /notes pages so the link highlights on a note too. */
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isCurrent = (href: string) =>
+  href.startsWith("/") && !href.startsWith("/#") && path.startsWith(href);
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 h-[52px] border-b border-white/10 bg-black/80 backdrop-saturate-150 backdrop-blur-xl"
+>
+  <nav
+    class="mx-auto flex h-full max-w-[1024px] items-center justify-between px-5"
+    aria-label="Primary"
+  >
+    <a href="/" class="text-[15px] font-semibold tracking-tight">
+      Shashank <span class="text-[color:var(--color-blue-bright)]">Gautam</span>
+    </a>
+
+    <div class="flex items-center gap-3 sm:gap-5">
+      <!-- Below md the links live in a native disclosure: keyboard-operable,
+           no JS required, and it closes itself on selection. -->
+      <details class="relative md:hidden">
+        <summary
+          class="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-[13px] font-medium text-white/90 transition-colors hover:border-white/40 hover:text-white [&::-webkit-details-marker]:hidden"
+        >
+          Menu
+          <span class="text-[9px] leading-none opacity-70" aria-hidden="true">▼</span>
+        </summary>
+        <ul
+          class="absolute right-0 top-[calc(100%+10px)] w-44 overflow-hidden rounded-2xl border border-white/12 bg-black/95 p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl"
+        >
+          {
+            site.nav.map((item) => (
+              <li>
+                <a
+                  href={item.href.startsWith("/") ? item.href : `/${item.href}`}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  class:list={[
+                    "block rounded-xl px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/10",
+                    isCurrent(item.href) ? "bg-white/12 text-white" : "text-white",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/#contact"
+              class="block rounded-xl px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >Contact</a
+            >
+          </li>
+          <li>
+            <a
+              href="/uses"
+              class="block rounded-xl px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+              >Uses</a
+            >
+          </li>
+          <li>
+            <a
+              href="/cv"
+              class="block rounded-xl px-3 py-2 text-sm text-white/90 transition-colors hover:bg-white/10 hover:text-white"
+              >CV</a
+            >
+          </li>
+        </ul>
+      </details>
+
+      <ul class="hidden items-center gap-6 md:flex">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                href={item.href.startsWith("/") ? item.href : `/${item.href}`}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+                class:list={[
+                  "group relative text-sm transition-colors hover:text-white",
+                  isCurrent(item.href) ? "text-white" : "text-white/90",
+                ]}
+              >
+                {item.label}
+                <span
+                  class="absolute inset-x-0 -bottom-1 h-px origin-right scale-x-0 bg-current transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100"
+                  aria-hidden="true"
+                />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="/#contact"
+        class="hidden rounded-full bg-[color:var(--color-blue)] px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#0a84ff] sm:inline-block"
+        >Contact</a
+      >
+    </div>
+  </nav>
+</header>
+
+<!-- reading progress -->
+<div class="fixed inset-x-0 top-0 z-[60] h-0.5" aria-hidden="true">
+  <div
+    data-progress
+    class="h-full origin-left bg-gradient-to-r from-[color:var(--color-blue)] to-[#a259ff]"
+    style="transform: scaleX(0)"
+  >
+  </div>
+</div>
