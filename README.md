@@ -2,6 +2,10 @@
 
 Two sites, both static, both self-hosted, no trackers.
 
+`portfolio-app/` and `game-dev-portfolio/` are also published as their own
+repositories and linked here as git submodules — clone with
+`git clone --recursive` to pull their contents in.
+
 | Path | What it is | Stack |
 |---|---|---|
 | `portfolio-app/` | **Professional portfolio** — 9 pages: home, 2 case studies, 3 notes, notes index, `/uses`, printable `/cv` | Astro 7 · TypeScript (strict) · Tailwind 4 · zod · zero JS bundles |

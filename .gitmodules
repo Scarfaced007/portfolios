@@ -1,0 +1,6 @@
+[submodule "game-dev-portfolio"]
+	path = game-dev-portfolio
+	url = https://github.com/Scarfaced007/game-dev-portfolio.git
+[submodule "portfolio-app"]
+	path = portfolio-app
+	url = https://github.com/Scarfaced007/portfolio-app.git
